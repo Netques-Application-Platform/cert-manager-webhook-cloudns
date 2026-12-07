@@ -1,5 +1,5 @@
 IMAGE_NAME := "ghcr.io/netques-application-platform/cert-manager-webhook-cloudns"
-IMAGE_TAG := "1.2.1"
+IMAGE_TAG := "1.2.2"
 RELEASE_NAMESPACE := "cloudns-webhook"
 
 OUT := $(shell pwd)/.out

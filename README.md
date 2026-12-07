@@ -16,7 +16,7 @@ For the `IMAGE_TAG`, the most reasonable thing to do is to change it to the late
 
 Namespace is the k8s namespace. You can leave this as it is.
 
-CI (`.github/workflows/build.yml`) builds the image and pushes it to GHCR: a push to `master` publishes `latest` and the commit sha, a tag like `v1.2.2` publishes `1.2.2`. To build by hand instead:
+CI (`.github/workflows/build.yml`) builds the image and pushes it to GHCR: a push to `master` publishes `latest` and the commit sha, a tag like `1.2.2` publishes `1.2.2`. To build by hand instead:
 
 ```sh
 # Build the Docker image
