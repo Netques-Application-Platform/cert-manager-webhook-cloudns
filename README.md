@@ -10,13 +10,13 @@ You should make your own docker image and push it to your own repository. Then g
 
 Go to `./makefile` and adjust the first 3 lines.
 
-The `IMAGE_NAME` should be the location of your docker repo. If you are using docker hub, just putting `[username]/[reponame]` will work.
+The `IMAGE_NAME` should be the location of your docker repo. We use GHCR: `ghcr.io/netques-application-platform/cert-manager-webhook-cloudns` (log in first with `docker login ghcr.io`).
 
 For the `IMAGE_TAG`, the most reasonable thing to do is to change it to the latest tag of the git repo. This doesn't affect anything, but is good practice for clarity.
 
 Namespace is the k8s namespace. You can leave this as it is.
 
-Now you can build the docker image, push it and generate the resources for k8s.
+CI (`.github/workflows/build.yml`) builds the image and pushes it to GHCR: a push to `master` publishes `latest` and the commit sha, a tag like `v1.2.2` publishes `1.2.2`. To build by hand instead:
 
 ```sh
 # Build the Docker image
@@ -31,13 +31,13 @@ make rendered-manifest.yaml
 
 Before applying the manifest create a secret that contains the auth id and api key from Cloudns. Copy the file `./deploy/secrets/cloudns-api.yaml.sample` to `./deploy/secrets/cloudns-api.yaml`, and adjust the new file. Set your authId and auth password in it. If you are using a different namespace, make sure to also set the correct namespace in the secret.
 
-Now apply your secret to the cluster (e.g. `kubectl apply -f ./deploy/secrets/cloudns-api.yaml`) and then apply the rendered manifest (e.g. `kubectl apply -f ./.out/renered-manifest.yaml`).
+Now apply your secret to the cluster (e.g. `kubectl apply -f ./deploy/secrets/cloudns-api.yaml`) and then apply the rendered manifest (e.g. `kubectl apply -f ./.out/rendered-manifest.yaml`).
 
-If this is a private docker repo, make sure to also add your docker credentials to the namespace.
+The GHCR package is private, so the namespace needs the `regcred-ghcr` pull secret (managed in nap-gitops).
 
 ## Note
 
-This fork has `update-deps` branch merged and a few other changes that it works with recent versions of **Kubernetes** (1.23+) and **cert-manager** (1.7.2) to avoid errors and warnings. The github workflow builds images for `amd64` and `arm64`.
+This fork has `update-deps` branch merged and a few other changes that it works with recent versions of **Kubernetes** (1.23+) and **cert-manager** (1.7.2) to avoid errors and warnings.
 
 ## Configuration
 

@@ -1,4 +1,4 @@
-IMAGE_NAME := "crispyduck/cert-manager-webhook-cloudns"
+IMAGE_NAME := "ghcr.io/netques-application-platform/cert-manager-webhook-cloudns"
 IMAGE_TAG := "1.2.1"
 RELEASE_NAMESPACE := "cloudns-webhook"
 
@@ -16,7 +16,7 @@ build:
 	docker build -t "$(IMAGE_NAME):$(IMAGE_TAG)" .
 
 push:
-	docker push "$(IMAGE_NAME):$(IMAGE_TAG)" .
+	docker push "$(IMAGE_NAME):$(IMAGE_TAG)"
 
 .PHONY: rendered-manifest.yaml
 rendered-manifest.yaml:

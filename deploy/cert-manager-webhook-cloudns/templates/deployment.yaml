@@ -17,7 +17,7 @@ spec:
     spec:
       serviceAccountName: {{ include "cert-manager-webhook-cloudns.fullname" . }}
       imagePullSecrets:
-        - name: regcred
+        - name: regcred-ghcr
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
